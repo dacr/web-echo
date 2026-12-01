@@ -67,6 +67,7 @@
           mkdir -p $out
           tar xf target/universal/web-echo.tgz --directory $out
           makeWrapper $out/bin/web-echo $out/bin/nix-web-echo \
+            --prefix JAVA_OPTS " " "-XX:+UseCompactObjectHeaders" \
             --set PATH ${pkgs.lib.makeBinPath [
               pkgs.gnused
               pkgs.gawk
